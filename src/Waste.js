@@ -33,7 +33,7 @@ const Waste = () => {
 }
     return (
         <>
-        <h1 className='text-1xl uppercase p-2 shadow shadow-red-500'>Regular wastage</h1>
+        <h1 className='text-1xl uppercase p-2 shadow shadow-red-500'>Regular wastage-Small</h1>
         <div class="form-control input_div">
           
             <label class="input-group">

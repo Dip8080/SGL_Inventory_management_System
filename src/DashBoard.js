@@ -30,7 +30,7 @@ const DashBoard = () => {
     return (
         <>
         <div>
-        <h1 className='text-1xl shadow-2xl shadow-red-500 p-6 m-4'>Dashboard- Certificate Stock </h1>
+        <h1 className='text-1xl shadow-2xl shadow-red-500 p-6 m-4'>Dashboard- Certificate Stock ( SMALL) </h1>
         <div class="overflow-x-auto p-6">
   <table class="table table-compact w-full">
     <thead>
@@ -75,7 +75,7 @@ const DashBoard = () => {
   </table>
 
   <div class="overflow-x-auto">
-          <h1 className='text-1xl shadow-2xl shadow-red-500 p-6 m-4'>TOTALL STOCK </h1>
+          <h1 className='text-1xl shadow-2xl shadow-red-500 p-6 m-4'>TOTALL STOCK-SMALL</h1>
   <table class="table w-full p-6 my-6">
   
     <thead className='p-5 my-2'> 

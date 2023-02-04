@@ -8,6 +8,7 @@ import Waste from '../Waste';
 
 
 const Home = () => {
+  const navigate = useNavigate();
   const [size, setSize] = useState('');
   const [datee , setDatee] = useState('');
   const [inner, setInner] = useState(0);
@@ -27,12 +28,13 @@ const Home = () => {
   // summery
   const [outer_stock, setOuterStock] = useState('2000');
   const [inner_stock, setInnerStock] = useState('1500');
-  const [lemo_stock, setLemoStock] = useState('3000');
+  const   [lemo_stock, setLemoStock] = useState('3000');
   const [pouch_stock, setPouchStock] = useState('1200')
   // ----------------------->
+  const [option ,setOption] = useState('');
+
   const mediumCertOption = () => {
-    setHudai("medium Certificate")
-    toast("medium cert is selected");
+    navigate(`${option}`)
     
   }
   const smallCertOption = () => {
@@ -112,29 +114,50 @@ const HandleStockUpdate = ()=>{
  .then(res=>res.json())
  .then(data=>console.log(data))
  .catch(err=>console.log(err))
- toast("Inventory details is updated to the Database")
+ toast("SMALL Inventory details is updated to the Database")
  
 
 }
-const navigate = useNavigate();
+
 const HandleDashboard = () =>{
   navigate("/dashboard")
 }
+
+const HandleSelectChange =(e)=>{
+  
+}
+
+
+
 return (
         <div className="App">
-      <>      <h1 className='uppercase font-bold text-3xl my-3'>Inventory management system-sgl</h1>
+      <>      <h1 className='uppercase font-bold text-3xl my-3'>Inventory management system-sgl (Small) </h1>
         <button className='btn rounded' onClick={HandleDashboard}>Dashboard</button>
       <h2 className='text-1xl my-2'> Enter inventory uses of</h2> 
-      <select class="select select-bordered">
-        <option disabled selected>Cerficate</option>
-        <option onClick={mediumCertOption}> Medium Cerficate</option>
-        <option onClick={smallCertOption}> Small Cerficate</option>
-        <Link to={'/dashboard'}>  DashBoard </Link>
+   
+
+      {/* <select class="select select-bordered"  onChange={e=>setOption(e.currentTarget.value)}>
+        <option disabled selected >Cerficate</option>
+        <option value={'/medium'} > Medium Cerficate</option>
+        <option value={'/'}> Small Cerficate</option>
+        
       </select>
+      <button onClick={mediumCertOption} className="btn rounded w-32 bg-yellow-600">medium</button> */}
+
+<div class="dropdown shadow-lg p-1 shadow-green-400 rounded">
+   <label tabindex="0" class="btn m-1 shadow-sm shadow-green-600">Certificate</label>
+  <ul tabindex="0" class=" dropdown-content menu p-2 bg-base-100 rounded-box w-52 border-emerald-400 shadow-lg shadow-green-400">
+    <Link to={'/'}> <li><a className='selected'>Small Certificate</a></li> </Link>
+    <Link to={'/medium'}> <li><a>Medium Cerficate</a></li> </Link>
+   </ul>
+ </div>
+ 
+
+
 
       {/* Stock update */}
       <div className='p-6'>
-        <h1 className='uppercase text-2xl text-center my-2'>update inventory  stock</h1>
+        <h1 className='uppercase text-2xl text-center my-2'>update inventory  stock </h1>
         <div>
           <input onChange={e=>{setId(e.target.value)}} type="text" placeholder="Id" className='input input-bordered'></input>
           <input onChange={e=>{setDate(e.target.value)}} type="text" placeholder="Date" className='input input-bordered'></input>
@@ -168,7 +191,7 @@ return (
         <div>
 
           <div className='col-span-3 P-5  shadow-2xl shadow-red-700'>
-          <h1 className='text-1xl uppercase p-2 shadow shadow-red-500'>Regular Uses</h1>
+          <h1 className='text-1xl uppercase p-2 shadow shadow-red-500'>Regular Uses-Small</h1>
           <div class="form-control input_div">
             
               <label class="input-group">

@@ -79,7 +79,7 @@ import { useEffect, useState } from "react";
           </table>
 
           <div class="overflow-x-auto">
-          <h1 className='text-1xl shadow-2xl shadow-green-500 p-6 m-4'>TOTALL WASTE </h1>
+          <h1 className='text-1xl shadow-2xl shadow-green-500 p-6 m-4 uppercase'>TOTALL wastage </h1>
   <table class="table w-full p-6 my-6">
   
     <thead className='p-5 my-2'> 
